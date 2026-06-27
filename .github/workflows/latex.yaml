@@ -36,7 +36,11 @@ jobs:
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
-          name: final-pdf
+          name: output.pdf
           path: main.pdf
-          name: logfile
+
+      - name: Upload Logfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: logfile.log
           path: main.log

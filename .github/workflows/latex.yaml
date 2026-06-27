@@ -1,0 +1,42 @@
+name: Build LaTeX
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_lualatex: true
+          extra_system_packages: "inkscape"
+          pre_compile: |
+            tlmgr install pgfplots
+            tlmgr install tikzsymbols
+            tlmgr install standalone
+          args: >
+            -pdf
+            -file-line-error
+            -halt-on-error
+            -interaction=nonstopmode
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-pdf
+          path: main.pdf
+          name: logfile
+          path: main.log

@@ -1,0 +1,53 @@
+%
+% @file        postpackage_defines.tex
+% @brief       things you don't need during init phase are
+%              defined there
+%***********************************************************
+%
+% @attention
+% Copyright (c) 2026 Jannis Sauer
+%
+% @attention
+% This files content falls under the
+% GNU General Public License V. 3
+% (see LICENSE file for more context)
+% 
+%***********************************************************
+% @author      Jannis Sauer
+% @date        2026-06-27
+%
+
+%%%%%%%%%%%%%%%%%%%
+%%% DEFINES (2) %%%
+%%%%%%%%%%%%%%%%%%%
+
+% document defines
+\newcommand{\docCompanyName}[1]{
+    \def\docCompanyName{#1}
+}
+\docCompanyName{Your Company}
+
+\newcommand{\docName}[1]{
+    \def\docName{#1}
+}
+\docName{\symbol{"03BC}C attachment PCB}
+
+\newcommand{\docCopyright}[1]{
+    \def\docCopyright{#1}
+}
+\docCopyright{Copyright \copyright\space \the\year\space \docCompanyName \quad All rights reserved.}
+
+\newcommand{\docDate}[1]{
+    \def\docDate{#1}
+}
+\def\docDate{\ddMMyyyydate\today}
+
+\newcommand{\docID}[1]{
+    \def\docID{#1}
+}
+\def\docID{DSuc0001}
+
+\newcommand{\docVersion}[1]{
+    \def\docVersion{#1}
+}
+\def\docVersion{1.0.0}

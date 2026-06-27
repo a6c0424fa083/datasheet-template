@@ -1,0 +1,131 @@
+%
+% @file        packages.tex
+% @brief       all the packages are defined here (including
+%              some basic inline setup)
+%***********************************************************
+%
+% @attention
+% Copyright (c) 2026 Jannis Sauer
+%
+% @attention
+% This files content falls under the
+% GNU General Public License V. 3
+% (see LICENSE file for more context)
+% 
+%***********************************************************
+% @author      Jannis Sauer
+% @date        2026-06-27
+%
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%% INCLUDED PACKETS %%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+%define page geometry
+\usepackage[
+    a4paper,
+    top=\boardermargintop,
+    bottom=\boardermarginbottom,
+    left=\boardermarginleft,
+    right=\boardermarginright
+]
+{geometry}
+
+% general design packets
+\usepackage{tikz}
+\usepackage{atbegshi}
+\usepackage{eso-pic}
+\usepackage{zref-totpages}
+\usepackage{fancyhdr}
+\usepackage{fontspec}
+\usepackage{ipsum}
+\usepackage{enumitem}
+\usetikzlibrary{patterns}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tablefootnote}
+
+% include all fonts
+\newfontfamily\geistbold{Geist-Bold}[
+    Path = ./fonts/Geist/otf/,
+    Extension = .otf
+]
+%\newfontfamily\geistmedium{Geist-Medium}[
+%    Path = ./fonts/Geist/otf/,
+%    Extension = .otf
+%]
+%\newfontfamily\geistlight{Geist-Light}[
+%    Path = ./fonts/Geist/otf/,
+%    Extension = .otf
+%]
+%\newfontfamily\geistlightitalic{Geist-LightItalic}[
+%    Path = ./fonts/Geist/otf/,
+%    Extension = .otf
+%]
+%\newfontfamily\geistmediumitalic{Geist-MediumItalic}[
+%    Path = ./fonts/Geist/otf/,
+%    Extension = .otf
+%]
+
+\setmainfont{Geist}[
+    Extension = .otf,
+    Path = ./fonts/Geist/otf/,
+    UprightFont = *-Light,
+    BoldFont = *-Medium,
+    ItalicFont = *-LightItalic,
+    BoldItalicFont = *-MediumItalic
+]
+
+% enable mathematical symbols
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics} % derivative commands (\dt, \pdt)
+\usepackage{steinmetz} % complex polar numbers (\phase)
+
+% setup the date format
+\usepackage{datetime}
+\newdateformat{ddMMyyyydate}{\THEDAY. \monthname[\THEMONTH] \THEYEAR}
+
+% enable referencing
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdfborder={0 0 0},
+    pdfhighlight=/N
+}
+\usepackage{cleveref}
+
+% allow urls and set breaks for them
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do\&\do.\do:\do a\do e\do i\do o\do u}
+
+% enable block comments
+\usepackage{comment}
+
+% enable figures
+\usepackage{graphicx}
+
+% enable syntax highlighting when displaying code
+\usepackage{minted}
+
+% enable intern plotting of data
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+% to avoid warnings (for some reason)
+\pgfplotsset{compat=1.18}
+
+% enable intern display of electronic circuits
+\usepackage{circuitikz}
+
+% enable intern display of chemical substances
+\usepackage{chemfig}
+
+% enable multicolumn pages
+\usepackage{multicol}
+
+% TODO: for debugging purposes only
+%\usepackage{showframe}

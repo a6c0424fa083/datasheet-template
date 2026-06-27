@@ -1,0 +1,180 @@
+%
+% @file        main.tex
+% @brief       
+%***********************************************************
+%
+% @attention
+% Copyright (c) 2026 Jannis Sauer
+%
+% @attention
+% This files content falls under the
+% GNU General Public License V. 3
+% (see LICENSE file for more context)
+% 
+%***********************************************************
+% @author      Jannis Sauer
+% @date        2026-06-27
+%
+
+\documentclass[english, twoside, 10pt, a4paper]{article}
+
+\input{_internal/prepackage_defines.tex}
+
+\input{_internal/packages.tex}
+
+\input{_internal/postpackage_defines.tex}
+
+\input{_internal/page_style.tex}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+%%% BEGIN DOCUMENT %%%
+%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+    %%%%%%%%%%%%%%%%%%
+    %%% TITLE PAGE %%%
+    %%%%%%%%%%%%%%%%%%
+
+    % extra thick & large title
+    \begin{center}
+        {\noindent\geistbold\Huge \docName}
+    \end{center}
+
+    \vspace{1.0cm}
+
+    \noindent
+    \begin{minipage}[t]{0.48\textwidth}
+        \section*{Features}
+            \begin{itemize}[leftmargin=*]
+                
+                \item Processing Resources
+                \begin{small}
+                    \begin{itemize}
+                        \item 150MHz X28x 32-bit DSP CPU
+                        \item 4x 256KB Flash Banks (ECC capable)
+                        \item Total of 133KB RAM (ECC capable)
+                    \end{itemize}
+                \end{small}
+
+                \item Power / IO capabilities
+                \begin{small}
+                    \begin{itemize}
+                    	\item Runs on external 3.3\,V supply voltage
+                        \item Internal 1.2\,V / 5\,V step-up/-down LDO's
+                        \item 3.3\,V analog/digital IO logic
+                        \item Up to XX digital IO-Pins
+                        \item Up to XX analog Pins (12-bit SAR style ADC)
+                        \item Xx SPI / Xx I\symbol{"0032}C / Xx CSI (UART compatible) / Xx CAN-FD
+                    \end{itemize}
+                \end{small}
+
+                \item Layout
+                \begin{small}
+                    \begin{itemize}
+                        \item Backwards compatable pinout with old design
+                        \item additional (optional) third pinheader for high-demanding pin ussage
+                        \item JTAG pinheader can be soldered face-down for direct PCB connection
+                    \end{itemize}
+                \end{small}
+
+            \end{itemize}
+
+        \section*{Description}
+            This PDB is the direct successor to the first iteration developed in 2015.
+            It features a newer MCU with more IO and faster clock speeds.
+            Connection wise both digital and analog IO pincounts are increased; therefore an optional third pinheader can be soldered on.
+            The JTAG connector can now be soldered from the bottom to allow for a direct connection to the host PCB. This way there is not more need to hook up a ribbon cable.
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \section*{Images}
+        \hrule
+        \vspace{6.5cm}
+        \begin{center}
+            Coming soon...
+        \end{center}
+        \vspace{6.5cm}
+        \hrule
+
+        \ifconfidentialincluded
+            \section*{Internal notes}
+                No internal notes yet. If you add one, these will be automatically redeacted
+                if you compile that documents with \textbf{\symbol{"005C}confidentialincludedfalse}.
+        \else
+            \redactedarea{2.8cm}
+        \fi
+    \end{minipage}
+
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%% BUFFER PAGE & TABLE OF CONTENTS %%%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \newpage
+    \null
+    \newpage
+
+    \tableofcontents
+
+    \newpage
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%% START OF REGULAR PAGES %%%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \section{Electrical characteristics}
+        \subsection{Absolute maxmimum ratings}
+
+            \begin{figure}[h!]
+                \center
+                \scriptsize
+                \caption{Absolute maximum ratings (electrical)}
+                \label{fig:max_rating}
+
+                \vspace{0.1cm}
+
+                \setlength{\tabcolsep}{0.8em} % for the horizontal padding
+                {\renewcommand{\arraystretch}{1.6}% for the vertical padding
+                    \begin{tabular}{|C{3.0cm}|L{1.5cm}|L{6.0cm}|R{0.8cm} R{0.8cm} R{0.8cm}|C{0.8cm}|}
+                        \hline
+                        \cellcolor{gray!25}\textbf{Category} & \cellcolor{gray!25}\textbf{Parameter} & \cellcolor{gray!25}                                                                       & \cellcolor{gray!25}\textbf{MIN} & \cellcolor{gray!25}\textbf{NOM} & \cellcolor{gray!25}\textbf{MAX} & \cellcolor{gray!25}\textbf{Unit} \\
+                        \hline
+                        \multirow{2}{*}{Supply Voltage}      & V${}_{\text{DD}}$                     & with respect to V${}_{\text{SS}}$ (internally used to generate 1.2\,V and 5\,V as well)   & 2.7\,V                          &                                 & 3.6\,V                          & \multirow{2}{*}{V}               \\
+                        \cline{2-6}
+                                                             & V${}_{\text{DD,\,ISO}}$               & with respect to V${}_{\text{SS,\,ISO}}$ (used for the IOS-CAN tranceiver)                 & 4.7\,V                          &                                 & 6.25\,V                         &                                  \\
+                        \hline
+                    \end{tabular}
+                }
+            \end{figure}
+
+        \subsection{Recommended operating conditions}
+
+            \begin{figure}[h!]
+                \center
+                \scriptsize
+                \caption{Recommended operating conditions (electrical)}
+                \label{fig:rec_condition}
+
+                \vspace{0.1cm}
+
+                \setlength{\tabcolsep}{0.8em} % for the horizontal padding
+                {\renewcommand{\arraystretch}{1.6}% for the vertical padding
+                    \begin{tabular}{|C{3.0cm}|L{1.5cm}|L{6.0cm}|R{0.8cm} R{0.8cm} R{0.8cm}|C{0.8cm}|}
+                        \hline
+                        \cellcolor{gray!25}\textbf{Category} & \cellcolor{gray!25}\textbf{Parameter} & \cellcolor{gray!25}                                                                       & \cellcolor{gray!25}\textbf{MIN} & \cellcolor{gray!25}\textbf{NOM} & \cellcolor{gray!25}\textbf{MAX} & \cellcolor{gray!25}\textbf{Unit} \\
+                        \hline
+                        \multirow{2}{*}{Supply Voltage}      & V${}_{\text{DD}}$                     & with respect to V${}_{\text{SS}}$ (internally used to generate 1.2\,V and 5\,V as well)   & -                               & 3.3\,V                          & -                               & \multirow{2}{*}{V}               \\
+                        \cline{2-6}
+                                                             & V${}_{\text{DD,\,ISO}}$               & with respect to V${}_{\text{SS,\,ISO}}$ (used for the IOS-CAN tranceiver)                 & -                                & 5\,V                           & -                               &                                  \\
+                        \hline
+                    \end{tabular}
+                }
+            \end{figure}
+
+    \section{Package}
+        \subsection{Package pinout}
+        \subsection{Package dimensions}
+
+\end{document}

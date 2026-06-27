@@ -1,0 +1,151 @@
+%
+% @file        page_style.tex
+% @brief       in here you can define things like the
+%              background graphics, logo size/pos as well
+%              as the footer and header lines
+%***********************************************************
+%
+% @attention
+% Copyright (c) 2026 Jannis Sauer
+%
+% @attention
+% This files content falls under the
+% GNU General Public License V. 3
+% (see LICENSE file for more context)
+% 
+%***********************************************************
+% @author      Jannis Sauer
+% @date        2026-06-27
+%
+
+%%%%%%%%%%%%%%%
+%%% DEFINES %%%
+%%%%%%%%%%%%%%%
+
+\newif\ifconfidentialincluded
+\confidentialincludedfalse
+
+\newif\ifdrawBackgroundGraphics
+\drawBackgroundGraphicstrue
+
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% CUSTOM COMMANDS AND SETUP INSTRUCTIONS %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\geometry{includehead,includefoot}
+
+\newcommand{\Watermark}[2]{% #1 text, #2 color
+    \AddToShipoutPictureFG{
+        \begin{tikzpicture}[remember picture,overlay]
+
+            \node[
+                rotate=54.74,
+                scale=13,
+                opacity=0.24,
+                text=#2
+            ]
+            at (current page.center) {#1};
+
+        \end{tikzpicture}
+    }
+}
+
+\newcommand{\redactedarea}[1]{
+    \vspace{0.3cm}
+    \begin{tikzpicture}
+        \fill[pattern=north east lines, pattern color=black] (0,0) rectangle (\linewidth,#1);
+        \draw (0,0) rectangle (\linewidth,#1);
+    \end{tikzpicture}
+    \vspace{0.3cm}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% SET PAGE BACKGROUND DESIGN %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\AddToShipoutPictureBG{
+
+    \begin{tikzpicture}[remember picture, overlay, shift={(current page.south west)}]
+
+    % fill gackground with white
+    \fill[white!100] (0.0cm, 0.0cm) rectangle (\pagewidth, \pageheight);
+
+    % TODO: only activate that for debugging purposes
+    %\fill[gray!20] (\boardermarginleft, \boardermarginbottom) rectangle (\pagewidth - \boardermarginright, \pageheight - \boardermargintop);
+
+
+
+    \ifdrawBackgroundGraphics
+        % define triangles
+        \node (p01) at (0.0cm, 0.0cm) {};
+        \node (p02) at (3.0cm, 0.0cm) {};
+        \node (p03) at (0.0cm, 15.0cm) {};
+        \fill[fill={rgb,255:red,194; green,21; blue,44}, opacity=0.10] (p01.center)--(p02.center)--(p03.center);
+
+        \node (p04) at (0.0cm, 0.0cm) {};
+        \node (p05) at (6.0cm, 0.0cm) {};
+        \node (p06) at (0.0cm, 2.5cm) {};
+        \fill[fill={rgb,255:red,194; green,21; blue,44}, opacity=0.20] (p04.center)--(p05.center)--(p06.center);
+
+        \node (p07) at (\pagewidth, \pageheight) {};
+        \node (p08) at (\pagewidth - 3.0cm, \pageheight) {};
+        \node (p09) at (\pagewidth, \pageheight - 15.0cm) {};
+        \fill[fill={rgb,255:red,194; green,21; blue,44}, opacity=0.10] (p07.center)--(p08.center)--(p09.center);
+
+        \node (p10) at (\pagewidth, \pageheight) {};
+        \node (p11) at (\pagewidth - 6.0cm, \pageheight) {};
+        \node (p12) at (\pagewidth, \pageheight - 2.5cm) {};
+        \fill[fill={rgb,255:red,194; green,21; blue,44}, opacity=0.20] (p10.center)--(p11.center)--(p12.center);
+
+        \node (p13) at (\pagewidth, 0.0cm) {};
+        \node (p14) at (\pagewidth - 4.5cm, 0.0cm) {};
+        \node (p15) at (\pagewidth, 10.0cm) {};
+        \fill[fill={rgb,255:red,194; green,21; blue,44}, opacity=0.10] (p13.center)--(p14.center)--(p15.center);
+
+        \node (p16) at (\pagewidth, 0.0cm) {};
+        \node (p17) at (\pagewidth - 2.0cm, 0.0cm) {};
+        \node (p18) at (\pagewidth, 19.0cm) {};
+        \fill[fill={rgb,255:red,194; green,21; blue,44}, opacity=0.30] (p16.center)--(p17.center)--(p18.center);
+    \fi
+
+
+    % print logo
+    \node[anchor=north, opacity=1.0] (logo) at (\pagewidth / 4.0, \pageheight - 0.15cm) {\includegraphics[height=1.6cm]{_internal/logo.pdf}};
+
+    \node[anchor=north] (copyright) at (\pagewidth / 2.0, \boardermarginbottom) {\scriptsize \docCopyright};
+
+    \end{tikzpicture}
+}
+
+% choose one here
+\ifconfidentialincluded
+    \Watermark{CLASSIFIED}{red}
+\else
+    \Watermark{DECLASSIFIED}{green}
+\fi
+
+\setlength{\headsep}{0.5cm}
+\setlength{\footskip}{1.0cm}
+
+\fancypagestyle{fancy}{
+    \fancyhf{}
+    \fancyhead[OR]{\scriptsize\docDate}
+    \fancyhead[EL]{\scriptsize\docDate}
+    \fancyhead[C]{\scriptsize\leftmark}
+    \fancyhead[OL]{\scriptsize\rightmark}
+    \fancyhead[ER]{\scriptsize\rightmark}
+    \renewcommand{\headrulewidth}{0.2pt}
+
+    %\fancyfoot[OL]{\scriptsize\docCopyright}
+    %\fancyfoot[ER]{\scriptsize\docCopyright}
+    \fancyfoot[OR]{\scriptsize\thepage /\ztotpages}
+    \fancyfoot[EL]{\scriptsize\thepage /\ztotpages}
+    \fancyfoot[C]{\scriptsize\docID\quad V \docVersion}
+    \renewcommand{\footrulewidth}{0.2pt}
+}
+\pagestyle{fancy}

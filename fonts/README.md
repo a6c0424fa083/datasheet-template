@@ -1,0 +1,2 @@
+Those fonts were sourced from [vercel/geist-font](https://github.com/vercel/geist-font.git).
+Since I don't need the other stuff off that repo I descided to include it manually instead of as a submodule.
